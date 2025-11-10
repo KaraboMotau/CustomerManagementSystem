@@ -1,0 +1,125 @@
+﻿@model CustomerManagementSystem.Web.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col-md-9 col-lg-6 col-xl-5">
+                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
+                     class="img-fluid" alt="Sample image">
+            </div>
+            <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5" style="background-color: #f48024 !important">
+
+                        <div class="text-white mb-3 mb-md-0">
+                            Register - Customer Management
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="divider d-flex align-items-center my-4">
+                        <p class="text-center fw-bold mx-3 mb-0">Please use network username and password</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label" for="form3Example3"><i class="fa fa-user m-3">Email</i></label>
+
+                        </div>
+                        <div class="col-6">
+                            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @id = "form3Example3", @class = "form-control form-control-sm", @placeholder = "Enter Your Email" } })
+                            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label" for="form3Example4"><i class="fa fa-lock m-3">Name</i></label>
+
+                        </div>
+                        <div class="col-6">
+
+                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new {@id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Name" } })
+                            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-6">
+                            <label class="form-label" for="form3Example4"><i class="fa fa-lock m-3">Last Name</i></label>
+
+                        </div>
+                        <div class="col-6">
+
+                            @Html.EditorFor(model => model.Lastname, new { htmlAttributes = new { @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Lastname" } })
+                            @Html.ValidationMessageFor(model => model.Lastname, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label" for="form3Example4"><i class="fa fa-lock m-3">Phone Number</i></label>
+
+                        </div>
+                        <div class="col-6">
+
+                            @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @type = "from3Example", @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Phone Number" } })
+                            @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label" for="form3Example4"><i class="fa fa-lock m-3">Password</i></label>
+                        </div>
+                        <div class="col-6">
+                            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @type = "password", @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Password" } })
+                            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-6">
+                            <label class="form-label" for="form3Example4"><i class="fa fa-lock m-3">Confirm </i></label>
+                        </div>
+                        <div class="col-6">
+
+                            @Html.EditorFor(model => model.ConfirmPassword, new { htmlAttributes = new { @type = "password", @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Confirm Your Password" } })
+                            @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="text-white text-center text-lg-start mt-4 pt-2">
+
+                        <input type="submit" value="Register" class="btn-sm btn-primary" />
+
+                    </div>
+                    <br />
+                }
+
+            </div>
+        </div>
+
+    </div>
+    <div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-primary" style="background-color: #f48024 !important">
+        <!-- Copyright -->
+        <div class="text-white mb-3 mb-md-0">
+            Customer Management Copyright © 2025. All rights reserved.
+        </div>
+   
+    </div>
+</section>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
