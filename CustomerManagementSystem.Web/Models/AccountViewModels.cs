@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Xml.Linq;
+
 
 namespace CustomerManagementSystem.Web.Models
 {
@@ -65,16 +65,18 @@ namespace CustomerManagementSystem.Web.Models
 
     public class RegisterViewModel
     {
+
+
         [Required]
         [EmailAddress]
         [Display(Name = "Email")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Please enter your name")]
-        public string Name { get; set; }
+        public string FirstName { get; set; }
 
         [Required(ErrorMessage = "Please enter your lastname")]
-        public string Lastname { get; set; }
+        public string LastName { get; set; }
 
         [Required]
         [Phone]
@@ -92,6 +94,11 @@ namespace CustomerManagementSystem.Web.Models
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; }
+
+
+        [Required(ErrorMessage = "You must accept the terms.")]
+        [Display(Name = "Accept Terms")]
+        public bool Terms { get; set; }
     }
 
     public class ResetPasswordViewModel
@@ -121,5 +128,19 @@ namespace CustomerManagementSystem.Web.Models
         [EmailAddress]
         [Display(Name = "Email")]
         public string Email { get; set; }
+    }
+
+    public class RoleEditModel
+    {
+        public AppRole Role { get; set; }
+        public IEnumerable<ApplicationUser> Members { get; set; }
+        public IEnumerable<ApplicationUser> NonMembers { get; set; }
+    }
+    public class RoleModificationModel
+    {
+        [Required]
+        public string RoleName { get; set; }
+        public string[] IdsToAdd { get; set; }
+        public string[] IdsToDelete { get; set; }
     }
 }
