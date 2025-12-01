@@ -35,7 +35,8 @@
 
                         </div>
                         <div class="col-6">
-                            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @id = "form3Example3", @class = "form-control form-control-sm", @placeholder = "Enter Your Email" } })
+                          
+                            @Html.TextBoxFor(model => model.Email, new { @id = "form3Example3", @class = "form-control form-control-sm", @placeholder = "Enter Your Email" })
                             @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
                         </div>
 
@@ -48,8 +49,8 @@
                         </div>
                         <div class="col-6">
 
-                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new {@id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Name" } })
-                            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Name" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
                         </div>
 
                         <div class="col-6">
@@ -58,8 +59,8 @@
                         </div>
                         <div class="col-6">
 
-                            @Html.EditorFor(model => model.Lastname, new { htmlAttributes = new { @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Lastname" } })
-                            @Html.ValidationMessageFor(model => model.Lastname, "", new { @class = "text-danger" })
+                            @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @id = "form3Example4", @class = "form-control form-control-sm", @placeholder = "Enter Your Lastname" } })
+                            @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
@@ -96,13 +97,35 @@
                         </div>
                     </div>
 
-                    <hr />
+                    <div class="d-flex justify-content-between align-items-center">
+                        <!-- Checkbox -->
+                        <div class="form-check mb-0 checkbox">
+                           
+                            @Html.CheckBoxFor(model => model.Terms)
+                            I agree all statements in Terms of service
+                            <br />
+                            @Html.ValidationMessageFor(model => model.Terms, "", new { @class = "text-danger" })
 
-                    <div class="text-white text-center text-lg-start mt-4 pt-2">
 
-                        <input type="submit" value="Register" class="btn-sm btn-primary" />
+                        </div>
 
                     </div>
+
+                    <hr />
+
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="submit" value="Register" class="btn btn-sm btn-primary w-100" />
+                        </div>
+                        <div class="col-md-6">
+                            @Html.ActionLink("Cancel", "Register", null, new { @class = "btn btn-default btn-danger btn-sm w-100" })
+                        </div>
+                    </div>
+
+
+
+
                     <br />
                 }
 
@@ -118,6 +141,7 @@
    
     </div>
 </section>
+
 
 
 @section Scripts {

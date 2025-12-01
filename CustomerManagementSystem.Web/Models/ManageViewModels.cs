@@ -83,4 +83,6 @@ namespace CustomerManagementSystem.Web.Models
         public string SelectedProvider { get; set; }
         public ICollection<System.Web.Mvc.SelectListItem> Providers { get; set; }
     }
+
+
 }
